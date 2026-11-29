@@ -12,9 +12,11 @@ acceptance, verification and release approval remain separate.
 
 .. needtable::
    :filter: type == 'change_request'
+   :class: catalog-table
    :columns: id;title;status
 
 .. toctree::
+   :hidden:
    :glob:
    :maxdepth: 1
 

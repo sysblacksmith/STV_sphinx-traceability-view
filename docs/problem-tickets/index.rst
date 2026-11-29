@@ -18,9 +18,11 @@ with partial verification; owner review remains pending.
 
 .. needtable::
    :filter: type == 'problem_report'
+   :class: catalog-table
    :columns: id;title;status;verification_state
 
 .. toctree::
+   :hidden:
    :glob:
    :maxdepth: 1
 

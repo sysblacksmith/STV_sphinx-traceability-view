@@ -1,4 +1,9 @@
 /* Use the available content area beside the RTD navigation sidebar. */
+/* Override compact need-table paragraph spacing without changing metadata. */
+.rst-content table.need td.need.content p + p {
+    margin-top: 0.75rem;
+}
+
 .wy-nav-content {
     max-width: none;
 }
@@ -42,3 +47,29 @@ img.status-pie-image {
     }
 }
 
+
+/* Keep documentation tables below their controls and use the full content width. */
+.rst-content .dataTables_wrapper > .wy-table-responsive {
+    clear: both;
+    width: 100%;
+}
+.rst-content table.NEEDS_DATATABLES {
+    width: 100% !important;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Match diagram scale to surrounding prose rather than the full wide layout. */
+object.architecture-diagram {
+    display: block;
+    width: min(100%, 960px, calc(var(--diagram-width) * 1px), calc(65vh * var(--diagram-width) / var(--diagram-height)));
+    height: auto;
+    aspect-ratio: var(--diagram-width) / var(--diagram-height);
+    max-width: 100%;
+    background: white;
+}
+@media print {
+    object.architecture-diagram {
+        width: min(100%, 960px, calc(var(--diagram-width) * 1px));
+    }
+}

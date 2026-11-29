@@ -9,7 +9,7 @@ remain in :doc:`internal-interfaces`.
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="state-machine.svg" style="width:100%;height:auto;aspect-ratio:1300/1320" aria-label="Build, exploration and detail state transitions">
+   <object type="image/svg+xml" data="state-machine.svg" class="architecture-diagram" style="--diagram-width:1407;--diagram-height:1217" aria-label="Build, exploration and detail state transitions">
      <a href="state-machine.svg">Open behavioral state diagram</a>
    </object>
 
@@ -256,7 +256,7 @@ timer/token/position listeners are not collection state.
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="persistent-details.svg" style="width:100%;height:auto;aspect-ratio:1400/850" aria-label="Persistent detail collection and entry lifecycle">
+   <object type="image/svg+xml" data="persistent-details.svg" class="architecture-diagram" style="--diagram-width:1302;--diagram-height:741" aria-label="Persistent detail collection and entry lifecycle">
      <a href="persistent-details.svg">Open persistent details state diagram</a>
    </object>
 
@@ -313,7 +313,7 @@ keeps this DOM and its current disclosure state; removal discards the handlers.
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="detail-metadata.svg" style="width:100%;height:auto;aspect-ratio:1100/380" aria-label="Copied Need metadata disclosure">
+   <object type="image/svg+xml" data="detail-metadata.svg" class="architecture-diagram" style="--diagram-width:1101;--diagram-height:381" aria-label="Copied Need metadata disclosure">
      <a href="detail-metadata.svg">Open metadata disclosure diagram</a>
    </object>
 
@@ -365,7 +365,7 @@ metadata commands have no graph-state transition. See :doc:`internal-interfaces`
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="export-lifecycle.svg" style="width:100%;height:auto;aspect-ratio:1240/700" aria-label="Implemented SVG capture and browser download lifecycle">
+   <object type="image/svg+xml" data="export-lifecycle.svg" class="architecture-diagram" style="--diagram-width:1241;--diagram-height:701" aria-label="Implemented SVG capture and browser download lifecycle">
      <a href="export-lifecycle.svg">Open SVG export lifecycle diagram</a>
    </object>
 
@@ -414,7 +414,7 @@ Remembered view lifecycle
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="remembered-view.svg" style="width:100%;height:auto" aria-label="Remembered view lifecycle">
+   <object type="image/svg+xml" data="remembered-view.svg" class="architecture-diagram" style="--diagram-width:950;--diagram-height:649" aria-label="Remembered view lifecycle">
      <a href="remembered-view.svg">Open remembered view lifecycle</a>
    </object>
 

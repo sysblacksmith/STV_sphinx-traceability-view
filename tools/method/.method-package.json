@@ -1,21 +1,22 @@
 {
   "files": {
     "LICENSE.txt": "1f4ba72cd31210ed627d0b2dbaba4c6a61c9263cc9c904dbf44baddd9b18fa0a",
-    "documentation-layout.rst": "15f88a275cc5dae886171af1c20c7e49e9a2921c2ebd358135a06aca1a51b426",
-    "method.rst": "5a93742aae6bba214ed5a93e2055ccc5252e0be1380754f10aa0a420405586ca",
+    "documentation-layout.rst": "e2b87695af1d2b3d0d268f3b561af337a94cc3cdb103c91445f6cd4142e19214",
+    "method.rst": "d555567abff5dd948ccce7f054bb08db64fb1011f675eb0ad6d141fc010a0a87",
     "requirements-docs.txt": "63db95a978fa78aaf934c043b89cd590bda783d1b99e76f1e41f54a4a152dd07",
+    "static/catalog-tables.js": "0b6dd9b14cbe6b31c3e1ab2da8e20597e1a67d78870c8f7b46250e97142be6e0",
     "static/need-controls.css": "03146cdda2c738a2a4c63c5a70893803a7b6244f7dd61c9fb6bcaf404675924b",
     "static/need-controls.js": "1f978c7718ad82fec86cf5c33caed1cafb69628261d1385f221a9121d64a5537",
-    "static/wide-layout.css": "1beecf533115b3a7be7ed4d5118b352842c841f94d2f1bff274a96ae1e90485c",
-    "tooling/export-architecture.ps1": "4296f0ce097bc8805bfc4d3c950e83238f2aa905c0a2e9bea87f6854c73ba62c",
+    "static/wide-layout.css": "d8d94f636e4444ec112c0debf86def7c43761ac7659dc9f2213d6a65fee65cbf",
+    "tooling/export-architecture.ps1": "bf93c7c93d9eaca8757e6d2dead1d04f0dc2e0cba3bb4683c57a4fc00959cb56",
     "tooling/method_version.py": "96245e513582fa65574409a05be0990716c33e9379c569e37108d401572f3cc6",
-    "tooling/need_controls.py": "d130a551fe0b9cd40d1a60df360c29d560d326cacfe654c1f9fb8ff99d3cbf85",
+    "tooling/need_controls.py": "0454f5944668dc46b99c0dbd96cbd781fc388632a6fe17ea328cc1915f2f85d9",
     "tooling/normalize-diagram-links.py": "44cc761a06e2ca8a3d3efcafb0d94b24f475c791cde31ae2c0503aae603dfbcb",
-    "tooling/status_charts.py": "18d2d85a4c8f057b6334b970928b66ac7d0d2a1cf36db8e41b23da09c3a8fc74",
-    "tooling/traceability_model.py": "bb6a18b449285f6bdd245cda89447f0744cfd840c8bd762e32e8c8133c70708c",
-    "tooling/validate_traceability.py": "9a1853da3a93c3ae24005ad14aa59422c461f8b3c157ea580d0f7a194145a5e2"
+    "tooling/status_charts.py": "932628c62bb3f571f60c23b16ca67a07816b17bbd97d4759ed32f6768eb42fc6",
+    "tooling/traceability_model.py": "5470109388841316a173f321d5ad03bd2ea9bde8161edb83d741dbc6bb5aa228",
+    "tooling/validate_traceability.py": "e9f7e65ced7603a3d47b9d2636d344ca5def67df6864c0ccf9c3d2eafab174a0"
   },
   "package": "engineering-method",
   "schema": 1,
-  "version": "1.2.3"
+  "version": "1.5.4"
 }

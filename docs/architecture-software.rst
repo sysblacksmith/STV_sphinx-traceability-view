@@ -10,7 +10,7 @@ view below documents the added tenth component.
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="software-architecture.svg" style="width:100%;height:auto;aspect-ratio:1302/1152" aria-label="Interactive architecture diagram with links to Need objects">
+   <object type="image/svg+xml" data="software-architecture.svg" class="architecture-diagram" style="--diagram-width:1302;--diagram-height:1152" aria-label="Interactive architecture diagram with links to Need objects">
      <a href="software-architecture.svg">Open linked architecture diagram</a>
    </object>
 
@@ -135,7 +135,7 @@ this companion view shows the new capture/resource path and its ownership.
 
 .. raw:: html
 
-   <object type="image/svg+xml" data="view-export.svg" style="width:100%;height:auto;aspect-ratio:1200/740" aria-label="SVG capture architecture and ownership">
+   <object type="image/svg+xml" data="view-export.svg" class="architecture-diagram" style="--diagram-width:1102;--diagram-height:532" aria-label="SVG capture architecture and ownership">
      <a href="view-export.svg">Open linked SVG capture architecture</a>
    </object>
 

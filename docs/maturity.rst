@@ -6,6 +6,15 @@ links to its review and lifecycle evidence. Need ``:status:`` fields and ADR
 status metadata remain authoritative for individual artifacts. The charts in
 :doc:`project-metrics` read those fields directly.
 
+Method maintenance, 2026-11-29
+------------------------------
+
+Method 1.5.4 is imported with catalog and diagram layout adaptations.
+The owner subsequently identified dark SVG exports; :need:`STV_PR_017` records
+the light-theme correction and scoped browser checks, with owner review pending.
+:doc:`test-execution/method-1.5.3-2026-11-29` records the reviewed import,
+actual checks and limits. Existing acceptance and release history are preserved.
+
 1.2.0 released, 2026-11-01
 ---------------------------
 

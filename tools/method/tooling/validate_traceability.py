@@ -20,6 +20,9 @@ ALLOWED = {
 
 def validate(needs, require_test_coverage=False):
     errors = []
+    def current(identity):
+        return needs.get(identity, {}).get('status') != 'obsolete'
+
     incoming = {link: defaultdict(set) for link in ALLOWED}
     required = {
         'problem_report': (),
@@ -82,12 +85,15 @@ def validate(needs, require_test_coverage=False):
 
     for ident, need in needs.items():
         for field in required.get(need.get('type'), ()):
-            if not need.get(field):
+            targets = need.get(field, [])
+            if field in ('derives_from', 'derives_from_back', 'verifies'):
+                targets = [target for target in targets if current(target)]
+            if current(ident) and not targets:
                 errors.append(f'{ident}: missing coverage/allocation {field}')
         for link in ALLOWED:
             if set(need.get(link + '_back', [])) != incoming[link][ident]:
                 errors.append(f'{ident}: inconsistent generated inverse {link}_back')
-        if require_test_coverage and need.get('type') in ('shr', 'sysr', 'swr') and not incoming['verifies'][ident]:
+        if require_test_coverage and current(ident) and need.get('type') in ('shr', 'sysr', 'swr') and not any(current(case) for case in incoming['verifies'][ident]):
             errors.append(f'{ident}: missing test-case coverage')
         if need.get('type') == 'test_execution' and len(incoming['executed_by'][ident]) != 1:
             errors.append(f'{ident}: execution must belong to exactly one test case')
@@ -113,11 +119,11 @@ def validate(needs, require_test_coverage=False):
                 for child in incoming['part_of'][ident]
             ):
                 errors.append(f'{ident}: system element has no allocated requirements or allocated software children')
-        if need.get('type') == 'swr':
+        if need.get('type') == 'swr' and current(ident):
             containers = {container for element in need.get('allocated_to', [])
                           for container in needs.get(element, {}).get('part_of', [])}
             for parent in need.get('derives_from', []):
-                if needs.get(parent, {}).get('type') != 'sysr':
+                if needs.get(parent, {}).get('type') != 'sysr' or not current(parent):
                     continue
                 if not containers.intersection(needs.get(parent, {}).get('allocated_to', [])):
                     errors.append(f'{ident}: software allocation inconsistent with parent {parent}')
@@ -158,23 +164,23 @@ def export_test_paths(needs, target):
     with target.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.writer(handle)
         writer.writerow(('requirement', 'test_case', 'last_result', 'test_execution',
-                         'result', 'executed_at', 'evidence'))
+                         'result', 'executed_at', 'evidence', 'requirement_status', 'test_case_status'))
         for identity, requirement in sorted(needs.items()):
             if requirement.get('type') not in ('shr', 'sysr', 'swr'):
                 continue
             cases = sorted(key for key, value in needs.items()
                            if value.get('type') == 'test_case' and identity in value.get('verifies', []))
             if not cases:
-                writer.writerow((identity, '', '', '', '', '', ''))
+                writer.writerow((identity, '', '', '', '', '', '', requirement['status'], ''))
             for case in cases:
                 test = needs[case]
                 records = test.get('executed_by', [])
                 if not records:
-                    writer.writerow((identity, case, test['last_result'], '', '', '', ''))
+                    writer.writerow((identity, case, test['last_result'], '', '', '', '', requirement['status'], test['status']))
                 for record in sorted(records):
                     run = needs[record]
                     writer.writerow((identity, case, test['last_result'], record,
-                                     run['result'], run['executed_at'], run['evidence']))
+                                     run['result'], run['executed_at'], run['evidence'], requirement['status'], test['status']))
 
 
 def validate_evidence_paths(needs, repo_root):
@@ -198,7 +204,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('needs_json', type=Path)
     parser.add_argument('--version', required=True)
-    parser.add_argument('--require-test-coverage', action='store_true', help='Require an explicit test case for every exported requirement (release gate)')
+    parser.add_argument('--require-test-coverage', action='store_true', help='Require an explicit test case for every current requirement using current test cases (release gate)')
     parser.add_argument('--test-csv', type=Path, help='Derived requirement/test/execution matrix')
     parser.add_argument('--csv', type=Path, help='Optional derived end-to-end trace matrix')
     parser.add_argument('--repo-root', type=Path, help='Also check repository-relative evidence files exist')

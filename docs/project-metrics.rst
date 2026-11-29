@@ -60,8 +60,8 @@ Architecture element status
 Test-case maturity
 ------------------
 
-Maturity describes review status (draft, reviewed, accepted), not execution
-outcome, pass rate or verification state. Populations use the canonical
+Maturity describes lifecycle status (draft, reviewed, accepted, obsolete),
+not execution outcome, pass rate or verification state. Populations use the canonical
 ``test_system`` and ``test_software`` tags, independently of requirement links.
 
 .. container:: requirement-status-charts test-case-status-charts
