@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
   <diagram id="export-lifecycle" name="SVG capture and download">
-    <mxGraphModel page="1" pageWidth="1240" pageHeight="700">
+    <mxGraphModel page="1" pageWidth="1240" pageHeight="700" background="#ffffff">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />

@@ -37,7 +37,7 @@ def render_status_charts(app, doctree, docname):
 
     needs = SphinxNeedsData(app.env).get_needs_view()
     palette = {'draft': '#E9AD42', 'reviewed': '#4C91C7', 'accepted': '#56A477',
-               'new': '#E9AD42', 'analyzed': '#4C91C7', 'fixed': '#56A477'}
+               'obsolete': '#888888', 'new': '#E9AD42', 'analyzed': '#4C91C7', 'fixed': '#56A477'}
     for node in charts:
         kind = node['kind']
         tag = node.get('tag')

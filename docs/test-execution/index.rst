@@ -6,6 +6,7 @@ Historical candidate results; no deployment or release approval is implied.
 .. toctree::
    :maxdepth: 2
 
+   method-1.5.3-2026-11-29
    method-migration-handover
    0.1.0-candidate-1/publication
    0.1.0-candidate-2/index

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
   <diagram id="system-architecture" name="system-architecture">
-    <mxGraphModel dx="1200" dy="900" grid="1" page="1" pageWidth="650" pageHeight="800">
+    <mxGraphModel dx="1200" dy="900" grid="1" page="1" pageWidth="650" pageHeight="800" background="#ffffff">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />

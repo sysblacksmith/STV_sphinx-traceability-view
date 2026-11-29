@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 file = ET.Element("mxfile", host="app.diagrams.net")
 diagram = ET.SubElement(file, "diagram", id="behavior", name="Behavior")
-model = ET.SubElement(diagram, "mxGraphModel", dx="1300", dy="1150", grid="1", page="1", pageWidth="1300", pageHeight="1320")
+model = ET.SubElement(diagram, "mxGraphModel", background="#ffffff", dx="1300", dy="1150", grid="1", page="1", pageWidth="1300", pageHeight="1320")
 root = ET.SubElement(model, "root")
 ET.SubElement(root, "mxCell", id="0")
 ET.SubElement(root, "mxCell", id="1", parent="0")

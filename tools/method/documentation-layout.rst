@@ -43,7 +43,7 @@ tree describes locations, not a requirement to fabricate artifacts.
    |   |   `-- diagrams/                  Adjacent editable Draw.io/SVG pairs
    |   |-- change-requests/
    |   |   |-- index.rst
-   |   |   `-- <PROJECT>_CR_001_<slug>.rst  Initial owner request; append in order
+   |   |   `-- <PROJECT>_CR_001_<slug>.rst  Amendments after implementation approval
    |   |-- problem-tickets/
    |   |   |-- index.rst
    |   |   |-- report.rst.template
@@ -68,11 +68,14 @@ tree describes locations, not a requirement to fabricate artifacts.
 During stakeholder elicitation, initialize configuration, navigation,
 the requirement/architecture scaffold and explicit downstream gaps,
 maturity/review/source records, the local Methods wrapper, and all four
-sibling record folders with their indexes. Capture the actual initial
-owner prompt in the first change request immediately; start further
-records for substantive requests or coherent clarifications. Do not
-invent tickets, test cases, executable tests, architecture decisions or
-acceptance to populate the scaffold. Empty directories need not be
+sibling record folders with their indexes. Keep Change Requests empty until
+the first explicit owner approval to implement. Capture initial needs and
+clarifications directly in stakeholder requirements; concise source/decision
+summaries are sufficient. Do not create one record per prompt. The owner's
+approval of the identified stakeholder requirement revision for the concept
+phase is recorded centrally as its acceptance evidence, independently of
+the later implementation gate. Do not invent tickets, test cases, executable
+tests, architecture decisions or acceptance to populate the scaffold. Empty directories need not be
 committed until they contain real files; the four record indexes keep
 their locations present from the start.
 
@@ -82,6 +85,85 @@ executable scripts and fixtures; release validation adds execution
 records. Use language-appropriate source/build layouts for product code
 and frontend tests rather than imposing Python on every project. Keep
 test-source naming references discoverable from the script index.
+
+Project planning files
+----------------------
+
+Keep planning/time data in a separate private timeline repository, grouped by
+project. Product repositories do not contain duplicate planning records. The
+timeline repository uses this layout::
+
+   timeline/
+   |-- sources.yaml
+   |-- projects/
+   |   `-- <project-id>/
+   |       `-- project_planning/
+   |           |-- work_packages.yaml     Project metadata, WP definitions and lifecycle
+   |           `-- work_execution.yaml    Dated execution history; not split by year
+   `-- project_planning/                  The timeline project itself
+       |-- work_packages.yaml
+       `-- work_execution.yaml
+
+Create the pair when work packages or execution records are introduced; do not
+invent planning history or time to fill the layout. Keep it separate from the
+product repository and Sphinx source root. Preserve an established layout until
+migration is authorized.
+The shared method defines lifecycle, effort and source-ownership semantics.
+WP status accepts open, ongoing, backlog, closed and cancelled. Backlog uses
+the existing nullable date fields; no additional backlog date is required.
+
+The current timeline-compatible format is schema version 3. Keep metadata in
+work_packages.yaml and repeat only its stable project ID in work_execution.yaml.
+The following illustrative pair is a format example, not a real work booking.
+Project IDs use lowercase letters, digits and hyphens; local IDs use letters,
+digits and hyphens and remain stable when files or source rows move.
+
+work_packages.yaml::
+
+   schema_version: 3
+   project:
+     id: example
+     name: Example Project
+   work_packages:
+     - id: WP001
+       source_id: WP001
+       title: Provide a project overview
+       description: Implement the project overview described by the source idea.
+       status: ongoing
+       opened_on: null
+       started_on: '2026-01-31'
+       closed_on: null
+       cancelled_on: null
+
+work_execution.yaml::
+
+   schema_version: 3
+   project: example
+   work_execution:
+     - id: 2026-01-31-01
+       work_packages: [WP001]
+       date: '2026-01-31'
+       minutes: 60
+       quality: actual
+       summary: Defined and implemented the first project overview.
+       source_summary: Owner-reported one-hour booking.
+
+Optional provenance and references retain real source evidence. A manual record
+does not need an Excel source block. An empty project execution collection is
+written as work_execution: []; no annual files or fabricated first entry are
+needed. Keep existing owner-authored records when merging a historical import.
+
+A consolidating timeline registers directories in its own sources.yaml, e.g.::
+
+   schema_version: 1
+   sources:
+     - path: projects/example/project_planning
+     - path: project_planning
+
+Paths resolve from that registry. Project identity/display metadata and records
+remain in the registered central planning pair for that project. Moving a planning pair changes registration,
+not record IDs or storage partitioning. Do not hardcode another repository's
+absolute local path into the portable method or every project's records.
 
 Landing-page project version
 ----------------------------
@@ -133,7 +215,8 @@ Chapter groups and ordering
 
 Use separate system/software element pages. The architecture views are
 titled **Architecture View for System** and **Architecture View for
-Software** and embed the project’s internal SVGs at 100% content width.
+Software** and embed the project’s internal SVGs using the screen-sized
+limits in "Recommended image sizing and diagram appearance" below.
 Author architecture pictures in Draw.io, retain editable .drawio sources
 directly beside their same-basename .svg exports in the same directory,
 and export SVG only. Follow the central method’s architecture-diagram
@@ -159,6 +242,12 @@ The **Architecture Design Decisions** page
 shared method for their content, evidence, lifecycle and supersession
 links. Include historical records as well as current decisions; if none
 are available, record the gap without inventing decisions.
+
+Architecture pictures and requirement/architecture prose describe the target
+state. Use functional labels such as "TSB hosting" and "upload", not progress
+labels such as "later hosting". Keep implementation progress and release timing
+in the central maturity/planning/evidence records. Canonical review statuses and
+genuine runtime state-machine states remain independent and must be preserved.
 
 The Methods chapter includes the complete local method.rst from the
 imported package. Preserve Docutils include dependency tracking. Updates
@@ -190,6 +279,47 @@ RST file with explicit assessed Need/document links. Keep the artifact’s
 canonical status and design in its source; keep dated
 maturity/review/lifecycle history centrally. Do not create review-only
 changes to otherwise unchanged artifacts.
+
+CR and problem-ticket catalogs
+------------------------------
+
+Use the Change Requests and Problem Tickets index tables as the navigation
+for these growing collections. Keep their index pages in the main navigation,
+but do not render a second bullet list of individual records or expand those
+records in the sidebar. Maintain a hidden toctree for Sphinx document ownership,
+search and references; add actual records as they are created, without unmatched
+empty-project glob entries. Preserve historical/fixed records in the table.
+Use explicit links for supporting handover pages that are not catalog records.
+
+Give each catalog needtable the class ``catalog-table`` and show at least ID,
+canonical Need title and status. Default to 20 rows, offering 10/20/50/100/All
+where pagination is supported. Titles in the table come from the canonical Need;
+do not maintain a competing visible list using document titles. The imported
+``need_controls`` extension registers ``catalog-tables.js`` and defaults the
+Read the Docs theme's ``includehidden`` option to false. Preserve an explicit
+project theme choice; for other themes, configure equivalent hidden-collection
+navigation. Ordinary requirement/test tables keep their existing page sizes.
+Documentation DataTables use the available content width and clear floating
+controls above them. On narrow screens, retain horizontal scrolling instead of
+squeezing the table alongside the controls.
+
+Example after the first real record exists::
+
+   .. toctree::
+      :hidden:
+      :maxdepth: 1
+
+      PRJ_CR_001_example
+
+   .. needtable:: Requests
+      :filter: type == 'change_request'
+      :columns: id; title; status
+      :class: catalog-table
+
+For existing projects, update the two index sources and theme navigation when
+adopting this default; importing assets alone cannot rewrite project-owned RST.
+Check the built indexes and an individual record: no duplicate visible list or
+sidebar expansion, working table links, 20-row default and selectable page size.
 
 Local rendering code and style
 ------------------------------
@@ -263,6 +393,47 @@ rebuild; adding the two cards to an existing project’s metrics page
 requires updating its project source within the authorized scope. Do not
 change canonical statuses, coverage, execution history or acceptance
 claims to populate charts.
+
+Recommended image sizing and diagram appearance
+-----------------------------------------------
+
+Prefer screen-sized presentation over images that automatically fill the full
+width of a wide documentation layout. As a starting point, cap architecture
+views and scope captures at about 65vh and 960 CSS pixels wide, with a maximum
+width of 100% of the containing column. Preserve the intrinsic aspect ratio;
+use contain-style fitting rather than stretching or cropping. Do not force
+``width:100%`` with a large minimum height: wide layouts then enlarge diagrams
+and their labels disproportionately to the surrounding prose. For interactive
+SVG objects, use the shared ``architecture-diagram`` class with numeric
+``--diagram-width`` and ``--diagram-height`` values from the exported SVG viewBox.
+It caps the display at its native size, 960px and 65vh, shrinking proportionally
+on narrow screens; print removes the viewport-height cap. Do not retain inline
+width/min-height styles that override this sizing. Size the embedding viewport
+to fit the complete diagram while
+preserving its internal links. Keep a direct link to the full-size SVG/image
+for detailed inspection. Split dense diagrams into focused views if fitting
+one screen makes their labels unreadable.
+
+For portrait mechanical photographs, consider a two-column before/after layout
+with individual image heights around 50-55vh and a group width around 850 CSS
+pixels. Stack the images on narrow screens. Keep captions and section context
+visible where practical. These dimensions are recommendations, not mandatory
+limits: adapt them to the target viewport, content and accessibility needs.
+Prefer scoped CSS classes over changing original image files or applying
+percentage widths alone, which can make portrait photos excessively tall.
+Remove viewport-height restrictions for print output. Check desktop and narrow
+layouts for legibility, distortion, clipping and horizontal overflow.
+
+Recommend an explicit white Draw.io canvas and light-theme SVG export for
+architecture diagrams, with dark text and sufficient contrast. Where supported,
+use Draw.io's --theme light export option and keep the published SVG background
+white regardless of the editor or operating-system theme. Verify the rendered
+export as well as the editable source; a light editor appearance alone does not
+establish the output theme. Apply compatible white figure surfaces to other
+newly authored explanatory graphics when helpful. Preserve original photographs
+and instrument screenshots unchanged, including dark scope backgrounds; adjust
+their display size and surrounding layout instead of recoloring evidence.
+Status charts retain their shared renderer and established styling.
 
 Clean HTML publication
 ----------------------
@@ -340,17 +511,20 @@ collection across both locations, package exclusions and Sphinx fixture
 exclusions accordingly. Keep language-specific test tooling with its
 components and list plain-text source paths in the script index.
 
-Change-request filenames use ``<PROJECT>_CR_001_<slug>.rst``,
-incremented in originating-request order. The initial owner prompt
-starts the sequence during elicitation, before an accepted baseline
-exists. Save each subsequent substantive owner request or coherent
-clarification as the next record, with date/provenance,
-language-corrected prompt text, scope, affected Need links and actual
-decisions. Distinguish initial requests from post-baseline amendments;
-creating a request record does not imply acceptance. Never fabricate
-inaccessible prompt text or attribute later refinements to the original
-prompt. Preserve IDs/numbers after assignment; append new records
-without renumbering history.
+Change-request filenames use ``<PROJECT>_CR_001_<slug>.rst``, starting
+with the first actual baseline amendment after the first explicit owner
+approval to implement, then incrementing in amendment-request order.
+Initial elicitation and concept clarifications before that gate belong
+directly in stakeholder requirements and concise source/decision summaries,
+not CR files or a prompt-by-prompt catalog. Approving stakeholder requirements
+for concept development is a separate earlier gate; record that approval
+with owner, date, scope and the approved requirement revision/content identity.
+
+After implementation approval, capture actual amendment requests with their
+date/provenance, scope, affected Need links and decisions. Never fabricate
+inaccessible prompt text. Preserve valid assigned CR IDs and history; never
+silently reuse retired IDs when correcting misclassified early records.
+Creating a CR does not itself accept its requirements or authorize implementation.
 
 Problem-ticket filenames begin with their stable ``problem_report`` Need
 IDs and include a short descriptive suffix as specified below, with
@@ -471,6 +645,26 @@ slug and ``.rst`` suffix so evidence paths resolve correctly. Preserve
 IDs, existing record paths and historical evidence when changing
 navigation/titles.
 
+Exploration change-request content
+----------------------------------
+
+For owner-selected Change Request Exploration, use the same canonical CR file
+and index, not a parallel proposal folder/database. The CR holds its draft
+stakeholder proposals, local proposal labels, base/side-branch identity,
+experiments, owner feedback and release/handover decision. Optional adjacent
+attachments/evidence use the CR ID prefix and the same privacy/source-exclusion
+rules as other change records. Link the central maturity entry; do not duplicate
+canonical SHR Need IDs in the draft. Promote approved proposal text at formal
+intake while preserving the original approved snapshot and decision. The method
+owns exploration authority, branch isolation and lifecycle semantics.
+A session may reference several draft CRs. The central maturity overview maps
+each CR to its scope, shared exploration branch/worktree, combined MVP candidate
+and release state. Each CR retains its own proposals, evidence and owner
+decision, including interactions with other CRs in the same prototype. Formal
+handover transfers only released CR files and necessary decision records with
+minimal index/maturity updates against the current baseline. Summarize useful
+prototype evidence in the CR; prototype code and unrelated drafts stay behind.
+
 Scope-management metrics and change-request status
 --------------------------------------------------
 
@@ -499,3 +693,31 @@ distinct safe SVG filenames.
 The ``method_version`` extension renders the version immediately before Purpose
 and limits from the imported ``.method-package.json`` at build time. It tracks
 the manifest as a build dependency and rejects missing or invalid versions.
+
+Durable artifacts and disposable workspaces
+-------------------------------------------
+
+Retain execution evidence beside its dated execution record, CR/problem
+attachments beside their owning record, and reusable fixtures and executable
+checks in project-owned test/source directories. Import review evidence stays
+with the project's import review records. Preserve established locations;
+do not create another requirements or evidence database during cleanup.
+
+Keep original bytes and historical path provenance when migrating evidence.
+Large/private source material may use an explicitly designated durable store
+with access, integrity and retrieval information. Do not place private source
+material in a published documentation tree merely to make Git retain it.
+
+Scratch directories such as local/, .cache/, operating-system temporary
+directories and build trees contain only disposable or reproducible content.
+They must never be the sole home of required evidence, test inputs or scripts.
+Dependency caches need pinned, documented reconstruction and actionable setup
+errors; tests do not implicitly download missing dependencies. Promote needed
+diagnostics before automatic scratch cleanup, including diagnostics from failed
+runs. Record whether a run's output is disposable or retained.
+
+Before handover, check required files exist and are not ignored by Git. New
+files await the authorized commit workflow; do not describe them as committed.
+Before deleting scratch files, inspect references and unique contents, verify
+retained copies and resolved deletion boundaries, and preserve accepted planning
+and historical source provenance. See the method's durable evidence policy.
