@@ -1,14 +1,14 @@
 {
   "files": {
     "LICENSE.txt": "1f4ba72cd31210ed627d0b2dbaba4c6a61c9263cc9c904dbf44baddd9b18fa0a",
-    "documentation-layout.rst": "5fc6a98982725e5fdad88a6abb87fc37eed16319852042b41ced0b06d158a372",
-    "method.rst": "4c1d2a8f1ea6fe9f0afb8a8d4901b928cc1d244f002395c2a2811123f6386ef2",
+    "documentation-layout.rst": "e2b87695af1d2b3d0d268f3b561af337a94cc3cdb103c91445f6cd4142e19214",
+    "method.rst": "d555567abff5dd948ccce7f054bb08db64fb1011f675eb0ad6d141fc010a0a87",
     "requirements-docs.txt": "63db95a978fa78aaf934c043b89cd590bda783d1b99e76f1e41f54a4a152dd07",
     "static/catalog-tables.js": "0b6dd9b14cbe6b31c3e1ab2da8e20597e1a67d78870c8f7b46250e97142be6e0",
     "static/need-controls.css": "03146cdda2c738a2a4c63c5a70893803a7b6244f7dd61c9fb6bcaf404675924b",
     "static/need-controls.js": "1f978c7718ad82fec86cf5c33caed1cafb69628261d1385f221a9121d64a5537",
     "static/wide-layout.css": "d8d94f636e4444ec112c0debf86def7c43761ac7659dc9f2213d6a65fee65cbf",
-    "tooling/export-architecture.ps1": "4296f0ce097bc8805bfc4d3c950e83238f2aa905c0a2e9bea87f6854c73ba62c",
+    "tooling/export-architecture.ps1": "bf93c7c93d9eaca8757e6d2dead1d04f0dc2e0cba3bb4683c57a4fc00959cb56",
     "tooling/method_version.py": "96245e513582fa65574409a05be0990716c33e9379c569e37108d401572f3cc6",
     "tooling/need_controls.py": "0454f5944668dc46b99c0dbd96cbd781fc388632a6fe17ea328cc1915f2f85d9",
     "tooling/normalize-diagram-links.py": "44cc761a06e2ca8a3d3efcafb0d94b24f475c791cde31ae2c0503aae603dfbcb",
@@ -18,5 +18,5 @@
   },
   "package": "engineering-method",
   "schema": 1,
-  "version": "1.5.3"
+  "version": "1.5.4"
 }

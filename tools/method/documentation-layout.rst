@@ -424,15 +424,22 @@ percentage widths alone, which can make portrait photos excessively tall.
 Remove viewport-height restrictions for print output. Check desktop and narrow
 layouts for legibility, distortion, clipping and horizontal overflow.
 
-Recommend an explicit white Draw.io canvas and light-theme SVG export for
-architecture diagrams, with dark text and sufficient contrast. Where supported,
-use Draw.io's --theme light export option and keep the published SVG background
-white regardless of the editor or operating-system theme. Verify the rendered
-export as well as the editable source; a light editor appearance alone does not
-establish the output theme. Apply compatible white figure surfaces to other
-newly authored explanatory graphics when helpful. Preserve original photographs
-and instrument screenshots unchanged, including dark scope backgrounds; adjust
-their display size and surrounding layout instead of recoloring evidence.
+Check architecture theme upfront, including existing diagrams during method
+imports and documentation reviews. Unless explicitly overridden by the owner,
+use a white Draw.io canvas and pass ``--theme light`` for SVG exports, with
+dark labels/connectors and sufficient contrast. Inspect the exported SVG's
+color scheme; adaptive ``light-dark()`` colors must not switch its appearance
+with the OS theme. A light editor or white HTML object background alone does
+not force an embedded SVG's theme.
+
+Verify actual standalone SVGs and embedded pages under forced light and dark
+browser preferences. Inspect backgrounds, labels, connectors, fills and contrast;
+link, geometry and build checks do not replace this rendered check. Retain a
+reproducible project check and record results, or explicitly report the missing
+rendering verification. Correct in-scope theme defects before completion.
+Apply compatible white figure surfaces to other newly authored explanatory
+graphics when helpful. Preserve original photographs and instrument screenshots,
+including dark scope backgrounds; adjust display size instead of recoloring.
 Status charts retain their shared renderer and established styling.
 
 Clean HTML publication

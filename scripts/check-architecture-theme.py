@@ -12,6 +12,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--screenshots', type=Path)
+parser.add_argument('--published', type=Path, help='Also check embedded diagrams in built HTML')
 args = parser.parse_args()
 if args.screenshots:
     args.screenshots.mkdir(parents=True, exist_ok=True)
@@ -39,3 +40,17 @@ for preference, name in ((1, 'dark'), (0, 'light')):
             if args.screenshots:
                 browser.save_screenshot(str(args.screenshots / f'{source.stem}-{name}.png'))
             print(f'{source.name}: white canvas and nonwhite text under {name} preference')
+
+        if args.published:
+            for page in ('architecture-system.html', 'architecture-software.html', 'state-machine.html'):
+                browser.get((args.published.resolve() / page).as_uri())
+                WebDriverWait(browser, 20).until(lambda d: d.execute_script(
+                    "return Array.from(document.querySelectorAll('object.architecture-diagram')).every(e=>e.contentDocument && e.contentDocument.readyState==='complete')"))
+                results = browser.execute_script("""
+                    return Array.from(document.querySelectorAll('object.architecture-diagram')).map(e=>{
+                        const doc=e.contentDocument, s=doc.defaultView.getComputedStyle(doc.documentElement);
+                        return [s.colorScheme,s.backgroundColor];
+                    });
+                """)
+                assert results and all(r == ['light', 'rgb(255, 255, 255)'] for r in results), (page, results)
+                print(f'{page}: embedded diagrams remain light under {name} preference')

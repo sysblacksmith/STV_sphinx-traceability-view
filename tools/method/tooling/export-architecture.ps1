@@ -13,7 +13,7 @@ $sources = @(Get-ChildItem -LiteralPath $diagrams -Filter '*.drawio' -File)
 if (-not $sources.Count) { throw "No Draw.io sources in $diagrams" }
 foreach ($source in $sources) {
     $output = [System.IO.Path]::ChangeExtension($source.FullName, '.svg')
-    $arguments = @('--export', '--format', 'svg', '--embed-diagram', '--output',
+    $arguments = @('--export', '--format', 'svg', '--embed-diagram', '--theme', 'light', '--output',
         ('"' + $output + '"'), ('"' + $source.FullName + '"'))
     $process = Start-Process -FilePath $Drawio -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
     if ($process.ExitCode -ne 0) { throw "Draw.io export failed: $($source.Name)" }

@@ -62,3 +62,28 @@ The owner identified dark architecture exports after this maintenance pass.
 The checks above omitted color-scheme behavior and did not establish light-theme
 rendering. :need:`STV_PR_017` retains the diagnosis, corrected exports and
 forced-dark/light browser regression results.
+
+Method 1.5.4 follow-up import, 2026-11-29
+-----------------------------------------
+
+The owner requested the updated method on the existing pull request. The clean
+trusted source revision ``17cc96c727ee8d6cb349dc34e4b139ffd410715e`` supplies
+method 1.5.4. The reviewed exact importer plan changed only the method/layout
+text, exporter and package identity; no conflicts or deletions occurred.
+Private state, plan/diff and rollback remain in the existing deployment store.
+
+The method now requires upfront architecture-theme inspection and rendered
+standalone/embedded checks under light and dark preferences. Its exporter
+passes ``--theme light``. The project export entry point delegates to that
+helper with explicit ``-ProjectRoot``; existing white diagram canvases and
+light SVGs remain unchanged. The browser check now accepts ``--published``
+to check embedded SVG color schemes and backgrounds on all three diagram pages.
+
+The package integrity check passed. The strict documentation build/publication
+scan passed for the imported package. The command
+``python scripts/check-architecture-theme.py --published docs/_build/html``
+passed all eight standalone SVGs and the three embedding pages under both
+preferences. The standalone checks also inspect label colors. Prior retained
+screenshots and visual observations remain in :need:`STV_PR_017`; this rerun
+produced disposable console output, not replacement screenshots or release
+qualification. Requirements, dependency pins and acceptance history are unchanged.

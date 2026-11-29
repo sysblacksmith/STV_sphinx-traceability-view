@@ -9,7 +9,7 @@ status metadata remain authoritative for individual artifacts. The charts in
 Method maintenance, 2026-11-29
 ------------------------------
 
-Method 1.5.3 is imported with catalog and diagram layout adaptations.
+Method 1.5.4 is imported with catalog and diagram layout adaptations.
 The owner subsequently identified dark SVG exports; :need:`STV_PR_017` records
 the light-theme correction and scoped browser checks, with owner review pending.
 :doc:`test-execution/method-1.5.3-2026-11-29` records the reviewed import,

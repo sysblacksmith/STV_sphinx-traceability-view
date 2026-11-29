@@ -934,13 +934,24 @@ exports retain the expected links, not just that the SVG file exists. If
 Draw.io export is unavailable, report the blocker instead of
 substituting a handwritten SVG.
 
-Prefer an explicit white canvas and light-theme architecture exports, with
-readable dark labels, independent of the authoring machine's display theme.
+Check architecture theme upfront during creation, updates, method imports and
+reviews, including existing diagrams. Unless the owner explicitly selects
+another diagram theme, use explicit white canvases and light-theme exports
+with readable dark labels/connectors. Pass ``--theme light`` to Draw.io;
+editor appearance and a white embedding background do not establish SVG theme.
+Inspect SVG color-scheme declarations and adaptive colors before export.
+Verify the actual standalone exports and embedded documentation under forced
+light and dark browser preferences. Inspect canvas, labels, connectors, node
+fills and contrast. Builds, link checks and sizing checks alone are insufficient.
+Correct in-scope defects before handover, retain a reproducible project check
+and record actual outcomes. If rendered checks are unavailable, report the gap
+explicitly; do not claim theme verification.
 Follow the documentation layout's recommended screen-sized image presentation:
 preserve proportions and interactive links, provide full-size access, and
 adapt dimensions when needed for legibility. Preserve original photographs and
 measurement screenshots rather than recoloring evidence to match the theme.
-These are presentation recommendations, not new acceptance gates.
+Image dimensions remain presentation recommendations. Theme checks establish
+documentation rendering only, not requirement acceptance or release approval.
 
 Reproducing owner prompts
 -------------------------
